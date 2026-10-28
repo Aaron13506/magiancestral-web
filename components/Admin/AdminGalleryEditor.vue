@@ -29,9 +29,7 @@
       </div>
     </div>
 
-    <p v-else class="a-muted" style="font-size: 12.5px;">
-      Sin imágenes adicionales. La galería se muestra en la ficha del producto junto a la imagen principal.
-    </p>
+    <p v-else class="a-muted" style="font-size: 12.5px;">{{ emptyText }}</p>
 
     <!-- El uploader escribe en un borrador; al recibir una URL la añadimos y lo vaciamos. -->
     <AdminImageUpload v-model="draft" />
@@ -43,7 +41,11 @@ import { computed, ref, watch } from 'vue'
 import AdminImageUpload from './AdminImageUpload.vue'
 
 const props = defineProps({
-  modelValue: { type: Array, default: () => [] }
+  modelValue: { type: Array, default: () => [] },
+  emptyText: {
+    type: String,
+    default: 'Sin imágenes adicionales. La galería se muestra en la ficha del producto junto a la imagen principal.'
+  }
 })
 
 const emit = defineEmits(['update:modelValue'])
