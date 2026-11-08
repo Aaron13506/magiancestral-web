@@ -19,3 +19,7 @@ export const heroSettingsSchema = z.object({
     .max(HERO_MAX_SLIDES, `Como máximo ${HERO_MAX_SLIDES} fotos`)
     .default([])
 })
+
+export const gallerySettingsSchema = z
+  .array(z.string().trim().min(1, 'Cada foto necesita una imagen'))
+  .max(200, 'Como máximo 200 fotos')

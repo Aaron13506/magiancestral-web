@@ -82,7 +82,7 @@
       <div class="site-footer_bottom">
         <div class="container">
           <div class="site-footer_bottom_copyright">
-            <p>© Todos los derechos reservados 2025, <a href="#">magiancestral</a></p>
+            <p>© Todos los derechos reservados 2025, <a href="#">magiancestral</a> · RIF: J-50720529-0</p>
           </div>
           <div class="site-footer_bottom_menu">
             <ul class="list-unstyled">

@@ -2,10 +2,10 @@
   <section class="gallery_two">
     <div class="container">
       <div class="row gallery-grid">
-        <div v-for="(image, index) in galleryImages" :key="index" class="col-lg-4 col-md-6 col-sm-6 mb-4 gallery-item">
+        <div v-for="(src, index) in galleryImages" :key="`${src}-${index}`" class="col-lg-4 col-md-6 col-sm-6 mb-4 gallery-item">
           <div class="gallery_two_single">
-            <a class="img-popup gallery_two_image" :href="image.src">
-              <img :src="image.src" :alt="image.alt" loading="lazy">
+            <a class="img-popup gallery_two_image" :href="src">
+              <img :src="src" :alt="`Foto ${index + 1} de la galería`" loading="lazy">
               <div class="gallery_two_hover_box">
                 <div class="gallery_two_icon">
                   <span class="icon-plus-symbol"></span>
@@ -19,38 +19,16 @@
   </section>
 </template>
 
-<script>
-    export default {
-      name: "Gallery",
-      data() {
-        return {
-          galleryImages: [
-            { src: '/assets/images/gallery/IMG_1481.jpg', alt: 'Agricultura 2' },
-            { src: '/assets/images/gallery/IMG_1485.jpg', alt: 'Agricultura 3' },
-            { src: '/assets/images/gallery/IMG_1510.jpg', alt: 'Agricultura 4' },
-            { src: '/assets/images/gallery/IMG_1540.jpg', alt: 'Agricultura 5' },
-            { src: '/assets/images/gallery/IMG_1546.jpg', alt: 'Agricultura 6' },
-            { src: '/assets/images/gallery/IMG_1547.jpg', alt: 'Agricultura 7' },
-            { src: '/assets/images/gallery/IMG_1559.jpg', alt: 'Agricultura 8' },
-            { src: '/assets/images/gallery/IMG_1665.jpg', alt: 'Agricultura 9' },
-            { src: '/assets/images/gallery/IMG-20240218-WA0030.jpg', alt: 'Agricultura 10' },
-            { src: '/assets/images/gallery/IMG-20240218-WA0033.jpg', alt: 'Agricultura 11' },
-            { src: '/assets/images/gallery/IMG-20240218-WA0034.jpg', alt: 'Agricultura 12' },
-            { src: '/assets/images/gallery/IMG-20240218-WA0035.jpg', alt: 'Agricultura 13' },
-            { src: '/assets/images/gallery/photo_2025-09-26_16-03-41.jpg', alt: 'Agricultura 14' },
-            { src: '/assets/images/gallery/photo_2025-09-26_16-04-00.jpg', alt: 'Agricultura 15' },
-            { src: '/assets/images/gallery/photo_2025-09-26_16-04-02.jpg', alt: 'Agricultura 16' },
-            { src: '/assets/images/gallery/photo_2025-09-26_16-04-04.jpg', alt: 'Agricultura 17' },
-            { src: '/assets/images/gallery/photo_2025-09-26_16-04-08.jpg', alt: 'Agricultura 18' }
-          ]
-        }
-      },
-      mounted() {
-        new GLightbox({
-          selector: '.img-popup',
-        });
-      }
-    }
+<script setup>
+import { onMounted } from 'vue'
+
+const { data: galleryImages } = await useAsyncData('gallery', () => $fetch('/api/settings/gallery'), { default: () => [] })
+
+onMounted(() => {
+  new GLightbox({
+    selector: '.img-popup',
+  });
+})
 </script>
 
 <style scoped>

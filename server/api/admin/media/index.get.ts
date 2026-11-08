@@ -1,6 +1,9 @@
 import { useDb } from '../../../db/client'
 import { blogArticles, events, products } from '../../../db/schema'
 import { listMedia } from '../../../utils/s3'
+import { getSiteSetting } from '../../../utils/siteSettings'
+import { GALLERY_SETTINGS_KEY } from '../../../../utils/gallery'
+import { HERO_SETTINGS_KEY } from '../../../../utils/heroSlides'
 
 /**
  * Biblioteca de medios: todo lo subido al bucket, marcando qué archivos están
@@ -20,7 +23,7 @@ export default defineEventHandler(async () => {
 })
 
 interface UsageRef {
-  type: 'product' | 'blog' | 'event'
+  type: 'product' | 'blog' | 'event' | 'setting'
   id: number
   label: string
 }
@@ -39,10 +42,12 @@ async function collectUsage() {
     }
   }
 
-  const [productRows, blogRows, eventRows] = await Promise.all([
+  const [productRows, blogRows, eventRows, gallery, hero] = await Promise.all([
     db.select({ id: products.id, name: products.name, image: products.image, gallery: products.gallery }).from(products),
     db.select({ id: blogArticles.id, title: blogArticles.title, image: blogArticles.image, pdfUrl: blogArticles.pdfUrl, content: blogArticles.content }).from(blogArticles),
-    db.select({ id: events.id, title: events.title, logo: events.logo }).from(events)
+    db.select({ id: events.id, title: events.title, logo: events.logo }).from(events),
+    getSiteSetting<string[]>(GALLERY_SETTINGS_KEY),
+    getSiteSetting<any>(HERO_SETTINGS_KEY)
   ])
 
   for (const row of productRows) {
@@ -62,6 +67,9 @@ async function collectUsage() {
   for (const row of eventRows) {
     add(row.logo, { type: 'event', id: row.id, label: row.title })
   }
+
+  for (const url of (Array.isArray(gallery) ? gallery : [])) add(url, { type: 'setting', id: 1, label: 'Galería' })
+  for (const slide of [...(hero?.desktop || []), ...(hero?.mobile || [])]) add(slide?.image, { type: 'setting', id: 2, label: 'Portada' })
 
   return map
 }
