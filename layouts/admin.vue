@@ -122,7 +122,8 @@ const navGroups = computed(() => [
       { to: '/admin/galeria', label: 'Galería', icon: 'fas fa-th' },
       { to: '/admin/products', label: 'Productos', icon: 'fas fa-box-open', count: stats.value?.products?.total },
       { to: '/admin/blog', label: 'Blog', icon: 'fas fa-feather-alt', count: stats.value?.blog?.total },
-      { to: '/admin/events', label: 'Eventos', icon: 'fas fa-calendar-alt', count: stats.value?.events?.upcoming }
+      { to: '/admin/events', label: 'Eventos', icon: 'fas fa-calendar-alt', count: stats.value?.events?.upcoming },
+      { to: '/admin/radio', label: 'Radio', icon: 'fas fa-broadcast-tower' }
     ]
   },
   {
