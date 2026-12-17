@@ -1,27 +1,30 @@
 <template>
-  <section class="product">
+  <section class="product aura-surface aura-soft-emerald">
     <div class="container">
       <div class="row">
-        <div class="col-xl-3 col-lg-3 col-md-6">
+        <div class="col-xl-3 col-lg-4 col-md-12">
           <div class="sidebar-wrapper style2">
             <!--Start single sidebar-->
-            <div class="single-sidebar wow fadeInUp animated animated" data-wow-delay="0.1s" data-wow-duration="1200ms" style="visibility: visible; animation-duration: 1200ms; animation-delay: 0.1s; animation-name: fadeInUp;">
+            <div class="single-sidebar single-sidebar--search wow fadeInUp animated" data-wow-delay="0.1s" data-wow-duration="1200ms" style="visibility: visible; animation-duration: 1200ms; animation-delay: 0.1s; animation-name: fadeInUp;">
               <div class="sidebar-search-box">
                 <form class="search-form" @submit.prevent="handleSearch">
                   <input v-model="searchQuery" placeholder="Buscar productos..." type="text">
-                  <button type="submit"><i class="icon-magnifying-glass" aria-hidden="true"></i></button>
+                  <button type="submit" aria-label="Buscar"><i class="icon-magnifying-glass" aria-hidden="true"></i></button>
                 </form>
               </div>
             </div>
             <!--End single sidebar-->
             <!--Start sidebar categories Box-->
-            <div class="single-sidebar wow fadeInUp animated animated" data-wow-delay="0.3s" data-wow-duration="1200ms" style="visibility: visible; animation-duration: 1200ms; animation-delay: 0.3s; animation-name: fadeInUp;">
+            <div class="single-sidebar wow fadeInUp animated" data-wow-delay="0.3s" data-wow-duration="1200ms" style="visibility: visible; animation-duration: 1200ms; animation-delay: 0.3s; animation-name: fadeInUp;">
               <div class="categories-box">
                 <div class="title">
                   <h3>Categorías</h3>
                 </div>
                 <ul class="categories clearfix">
-                  <li v-for="category in categories" :key="category.id">
+                  <li :class="{ active: selectedCategory === null }">
+                    <a href="#" @click.prevent="selectedCategory = null">Todas las categorías</a>
+                  </li>
+                  <li v-for="category in categories" :key="category.id" :class="{ active: selectedCategory === category.id }">
                     <a href="#" @click.prevent="filterByCategory(category.id)">{{ category.name }}</a>
                   </li>
                 </ul>
@@ -29,7 +32,7 @@
             </div>
             <!--End sidebar categories Box-->
             <!--Start single sidebar-->
-            <div class="single-sidebar wow fadeInUp animated animated" data-wow-delay="0.5s" data-wow-duration="1200ms" style="visibility: visible; animation-duration: 1200ms; animation-delay: 0.5s; animation-name: fadeInUp;">
+            <div class="single-sidebar wow fadeInUp animated" data-wow-delay="0.5s" data-wow-duration="1200ms" style="visibility: visible; animation-duration: 1200ms; animation-delay: 0.5s; animation-name: fadeInUp;">
               <div class="top_sellers">
                 <div class="title">
                   <h3>Productos Destacados</h3>
@@ -57,7 +60,7 @@
           </div>
         </div>
         <!--End Sidebar Wrapper-->
-        <div class="col-xl-9 col-lg-9">
+        <div class="col-xl-9 col-lg-8 col-md-12">
           <div class="product-items">
             <div class="row">
               <div class="col-xl-12">
@@ -84,21 +87,29 @@
               </div>
             </div>
             <div class="all_products">
-              <div class="row">
-                <div v-for="product in displayProducts" :key="product.id" class="col-xl-4 col-lg-4 col-md-6">
+              <div v-if="displayProducts.length" class="row">
+                <div v-for="product in displayProducts" :key="product.id" class="col-xl-4 col-lg-6 col-md-6">
                   <div class="all_products_single text-center">
                     <div class="all_product_item_image">
                       <img :src="product.image" :alt="product.name">
                       <div class="all_product_hover">
                         <div class="all_product_icon">
-                          <nuxt-link :to="`/producto/${product.slug}`"><span class="icon-shopping-cart"></span></nuxt-link>
+                          <nuxt-link :to="`/producto/${product.slug}`" :aria-label="`Ver ${product.shortName || product.name}`"><span class="icon-shopping-cart"></span></nuxt-link>
                         </div>
                       </div>
                     </div>
-                    <h4><nuxt-link :to="`/producto/${product.slug}`">{{ product.shortName || product.name }}</nuxt-link></h4>
-                    <p>${{ formatAmount(product.price) }} {{ product.currency }}</p>
+                    <div class="all_product_body">
+                      <h4><nuxt-link :to="`/producto/${product.slug}`">{{ product.shortName || product.name }}</nuxt-link></h4>
+                      <p class="product-price">${{ formatAmount(product.price) }} {{ product.currency }}</p>
+                    </div>
                   </div>
                 </div>
+              </div>
+              <div v-else class="shop-empty-state text-center">
+                <p>No encontramos productos con esos filtros.</p>
+                <button type="button" class="thm-btn" @click="searchQuery = ''; selectedCategory = null">
+                  Ver todos los productos
+                </button>
               </div>
             </div>
           </div>

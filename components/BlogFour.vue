@@ -1,5 +1,5 @@
 <template>
-  <section class="blog_four">
+  <section class="blog_four aura-surface aura-soft-emerald">
     <div class="container">
       <div class="row">
         <div class="col-xl-4 col-lg-4 wow fadeInUp" data-wow-delay="100ms">

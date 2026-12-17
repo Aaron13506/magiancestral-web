@@ -11,9 +11,9 @@
     </section>
 
     <ProductOne />
-    <EsenciaSeparator />
+    <EsenciaSeparator variant="cyan" />
     <ProductOneReverse />
-    <EsenciaSeparator />
+    <EsenciaSeparator variant="emerald" />
     <ProductOneThird />
     <Footer />
   </div>

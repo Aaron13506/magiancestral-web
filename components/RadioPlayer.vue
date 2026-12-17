@@ -108,10 +108,23 @@ onMounted(() => {
 
 <style scoped>
 .radio-player {
-  background: linear-gradient(135deg, #114736 0%, #0c7737 100%);
-  border-bottom: 2px solid #7da052;
-  padding: 8px 0;
+  position: relative;
+  background: linear-gradient(135deg, #071a2b 0%, #0b4a54 55%, #0c5d4b 100%);
+  border-bottom: none;
+  padding: 8px 0 10px;
   transition: all 0.3s ease;
+}
+
+.radio-player::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--aura-spectrum);
+  opacity: 0.9;
+  pointer-events: none;
 }
 
 .radio-info {
@@ -172,9 +185,10 @@ onMounted(() => {
 }
 
 .btn-play-pause {
-  background: #0c7737;
+  background: linear-gradient(135deg, var(--aura-emerald, #23be34) 0%, var(--aura-teal, #129c9f) 100%);
   width: 40px;
   height: 40px;
+  box-shadow: 0 3px 12px rgba(1, 222, 240, 0.25);
 }
 
 .btn-control:hover, .btn-play-pause:hover {
@@ -183,7 +197,7 @@ onMounted(() => {
 }
 
 .btn-play-pause:hover {
-  background: #7da052;
+  background: linear-gradient(135deg, var(--aura-cyan, #01def0) 0%, var(--aura-cobalt, #0270fd) 100%);
 }
 
 .btn-control:disabled {

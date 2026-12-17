@@ -1,0 +1,1247 @@
+/* ==========================================================================
+   Magiancestral — Sistema Cromático Aura (inspirado en Colores/)
+   Recrea el patrón de rombo luminoso (cian/esmeralda + azul cobalto) rodeado
+   de halos cálidos (verde salvia, ámbar dorado y coral) con grano orgánico.
+   Se carga antes de `admin.css` para mantener el panel `/admin` aislado.
+   ========================================================================== */
+
+:root {
+  /* Paleta Aura extraída de Colores/ */
+  --aura-coral: #fe276b;
+  --aura-crimson: #fd2743;
+  --aura-orange: #e8811c;
+  --aura-amber: #e7a51b;
+  --aura-sage: #89c679;
+  --aura-emerald: #23be34;
+  --aura-teal: #129c9f;
+  --aura-cyan: #01def0;
+  --aura-sky: #02b2ee;
+  --aura-cobalt: #0270fd;
+  --aura-indigo: #0645f5;
+  --aura-violet: #6a38f5;
+
+  /* Bases tipográficas y nocturnas */
+  --aura-ink: #0e3858;
+  --aura-body: #3e5260;
+  --aura-cream: #fbfaf7;
+  --aura-night: #071a2b;
+  --aura-night-deep: #051322;
+
+  /* Acento lineal del espectro completo */
+  --aura-spectrum: linear-gradient(
+    90deg,
+    var(--aura-coral) 0%,
+    var(--aura-amber) 24%,
+    var(--aura-emerald) 50%,
+    var(--aura-cyan) 76%,
+    var(--aura-cobalt) 100%
+  );
+
+  /* Textura de grano fino en SVG inline */
+  --aura-grain-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+
+  /* Armonización de tokens heredados del tema público */
+  --thm-base: #e7a51b;
+  --thm-base-rgb: 231, 165, 27;
+  --thm-primary: #149b46;
+  --thm-primary-rgb: 20, 155, 70;
+  --thm-secondary: #0b4a54;
+  --thm-secondary-rgb: 11, 74, 84;
+  --thm-accent: #02b2ee;
+  --thm-accent-rgb: 2, 178, 238;
+  --thm-black: #0e3858;
+  --thm-black-rgb: 14, 56, 88;
+  --thm-gray: #eef4f7;
+}
+
+/* Mejor contraste de texto cuerpo sobre superficies claras con aura */
+body {
+  color: var(--aura-body);
+  background-color: var(--aura-cream);
+}
+
+/* ==========================================================================
+   Base de superficies Aura (patrón rombo + halos externos + grano)
+   ========================================================================== */
+
+.aura-surface {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.aura-surface > .container,
+.aura-surface > .container-fluid,
+.aura-surface > .auto-container {
+  position: relative;
+  z-index: 3;
+}
+
+/* Rombo energético central (::before) */
+.aura-surface::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  width: clamp(280px, 46vw, 640px);
+  height: clamp(280px, 46vw, 640px);
+  transform: translate(-50%, -50%) rotate(45deg);
+  border-radius: 18%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Capa de grano orgánico y velo de contraste (::after) */
+.aura-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--aura-grain-svg);
+  background-size: 180px 180px;
+  opacity: 0.045;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Variante 1: Aura Suave Cian (lectura y secciones claras — ref. 123 / at 10.23)
+   -------------------------------------------------------------------------- */
+.aura-surface.aura-soft-cyan {
+  background-color: var(--aura-cream);
+  background-image:
+    radial-gradient(ellipse 68% 30% at 50% 0%, rgba(254, 39, 107, 0.14) 0%, transparent 72%),
+    radial-gradient(ellipse 68% 30% at 50% 100%, rgba(253, 39, 67, 0.13) 0%, transparent 72%),
+    radial-gradient(ellipse 46% 42% at 4% 12%, rgba(232, 129, 28, 0.17) 0%, transparent 70%),
+    radial-gradient(ellipse 46% 42% at 96% 12%, rgba(231, 165, 27, 0.16) 0%, transparent 70%),
+    radial-gradient(ellipse 46% 42% at 4% 88%, rgba(231, 165, 27, 0.16) 0%, transparent 70%),
+    radial-gradient(ellipse 46% 42% at 96% 88%, rgba(232, 129, 28, 0.17) 0%, transparent 70%),
+    radial-gradient(ellipse 62% 54% at 50% 50%, rgba(137, 198, 121, 0.14) 0%, transparent 74%);
+}
+
+.aura-surface.aura-soft-cyan::before {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(1, 222, 240, 0.25) 0%,
+    rgba(2, 178, 238, 0.20) 42%,
+    rgba(2, 112, 253, 0.16) 72%,
+    rgba(106, 56, 245, 0.06) 88%,
+    transparent 100%
+  );
+  filter: blur(56px);
+}
+
+/* --------------------------------------------------------------------------
+   Variante 2: Aura Suave Esmeralda (lectura alterna — ref. 22210.23.03)
+   -------------------------------------------------------------------------- */
+.aura-surface.aura-soft-emerald {
+  background-color: #f9fbf8;
+  background-image:
+    radial-gradient(ellipse 68% 30% at 50% 0%, rgba(253, 39, 67, 0.13) 0%, transparent 72%),
+    radial-gradient(ellipse 68% 30% at 50% 100%, rgba(254, 39, 107, 0.12) 0%, transparent 72%),
+    radial-gradient(ellipse 46% 42% at 4% 14%, rgba(231, 165, 27, 0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 46% 42% at 96% 14%, rgba(232, 129, 28, 0.16) 0%, transparent 70%),
+    radial-gradient(ellipse 46% 42% at 4% 86%, rgba(232, 129, 28, 0.16) 0%, transparent 70%),
+    radial-gradient(ellipse 46% 42% at 96% 86%, rgba(231, 165, 27, 0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 64% 56% at 50% 50%, rgba(134, 197, 118, 0.15) 0%, transparent 74%);
+}
+
+.aura-surface.aura-soft-emerald::before {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(37, 192, 36, 0.22) 0%,
+    rgba(18, 156, 159, 0.18) 46%,
+    rgba(6, 69, 245, 0.14) 74%,
+    rgba(106, 56, 245, 0.05) 90%,
+    transparent 100%
+  );
+  filter: blur(56px);
+}
+
+/* --------------------------------------------------------------------------
+   Variante 3: Aura Vibrante Cian (bandas ceremoniales — ref. 123 / at 10.23)
+   -------------------------------------------------------------------------- */
+.aura-surface.aura-vibrant-cyan {
+  background-color: #d96926;
+  background-image:
+    radial-gradient(ellipse 85% 32% at 50% 0%, rgba(254, 39, 107, 0.96) 0%, rgba(253, 39, 67, 0.65) 45%, transparent 80%),
+    radial-gradient(ellipse 85% 32% at 50% 100%, rgba(254, 39, 107, 0.94) 0%, rgba(253, 39, 67, 0.62) 45%, transparent 80%),
+    radial-gradient(ellipse 52% 58% at 0% 25%, rgba(232, 129, 28, 0.95) 0%, rgba(231, 165, 27, 0.72) 52%, transparent 85%),
+    radial-gradient(ellipse 52% 58% at 100% 25%, rgba(232, 129, 28, 0.95) 0%, rgba(231, 165, 27, 0.72) 52%, transparent 85%),
+    radial-gradient(ellipse 52% 58% at 0% 75%, rgba(232, 129, 28, 0.95) 0%, rgba(231, 165, 27, 0.72) 52%, transparent 85%),
+    radial-gradient(ellipse 52% 58% at 100% 75%, rgba(232, 129, 28, 0.95) 0%, rgba(231, 165, 27, 0.72) 52%, transparent 85%),
+    radial-gradient(ellipse 64% 72% at 50% 50%, rgba(137, 198, 121, 0.92) 0%, rgba(231, 165, 27, 0.85) 68%, #e8811c 100%);
+}
+
+.aura-surface.aura-vibrant-cyan::before {
+  width: clamp(260px, 44vw, 540px);
+  height: clamp(260px, 44vw, 540px);
+  background: radial-gradient(
+    circle at 50% 50%,
+    #01def0 0%,
+    #02b2ee 38%,
+    #0270fd 70%,
+    #0340fd 84%,
+    rgba(106, 56, 245, 0.55) 94%,
+    transparent 100%
+  );
+  filter: blur(28px);
+  opacity: 0.94;
+}
+
+.aura-surface.aura-vibrant-cyan::after {
+  background-image:
+    radial-gradient(ellipse 85% 85% at 50% 50%, rgba(7, 26, 43, 0.34) 0%, rgba(7, 26, 43, 0.22) 65%, rgba(7, 26, 43, 0.30) 100%),
+    var(--aura-grain-svg);
+  background-size: 100% 100%, 180px 180px;
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Variante 4: Aura Vibrante Esmeralda (bandas ceremoniales — ref. 22210.23.03)
+   -------------------------------------------------------------------------- */
+.aura-surface.aura-vibrant-emerald {
+  background-color: #d9821f;
+  background-image:
+    radial-gradient(ellipse 85% 32% at 50% 0%, rgba(253, 39, 67, 0.96) 0%, rgba(254, 39, 107, 0.62) 45%, transparent 80%),
+    radial-gradient(ellipse 85% 32% at 50% 100%, rgba(253, 39, 67, 0.94) 0%, rgba(254, 39, 107, 0.60) 45%, transparent 80%),
+    radial-gradient(ellipse 52% 58% at 0% 25%, rgba(231, 165, 27, 0.95) 0%, rgba(232, 129, 28, 0.78) 52%, transparent 85%),
+    radial-gradient(ellipse 52% 58% at 100% 25%, rgba(231, 165, 27, 0.95) 0%, rgba(232, 129, 28, 0.78) 52%, transparent 85%),
+    radial-gradient(ellipse 52% 58% at 0% 75%, rgba(231, 165, 27, 0.95) 0%, rgba(232, 129, 28, 0.78) 52%, transparent 85%),
+    radial-gradient(ellipse 52% 58% at 100% 75%, rgba(231, 165, 27, 0.95) 0%, rgba(232, 129, 28, 0.78) 52%, transparent 85%),
+    radial-gradient(ellipse 64% 72% at 50% 50%, rgba(134, 197, 118, 0.92) 0%, rgba(231, 165, 27, 0.85) 68%, #e8811c 100%);
+}
+
+.aura-surface.aura-vibrant-emerald::before {
+  width: clamp(260px, 44vw, 540px);
+  height: clamp(260px, 44vw, 540px);
+  background: radial-gradient(
+    circle at 50% 50%,
+    #25c024 0%,
+    #1da93f 34%,
+    #129c9f 58%,
+    #0645f5 80%,
+    rgba(106, 56, 245, 0.52) 94%,
+    transparent 100%
+  );
+  filter: blur(28px);
+  opacity: 0.94;
+}
+
+.aura-surface.aura-vibrant-emerald::after {
+  background-image:
+    radial-gradient(ellipse 85% 85% at 50% 50%, rgba(7, 26, 43, 0.32) 0%, rgba(7, 26, 43, 0.20) 65%, rgba(7, 26, 43, 0.28) 100%),
+    var(--aura-grain-svg);
+  background-size: 100% 100%, 180px 180px;
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Variante 5: Aura Nocturna (donaciones, footer, presagio, radio)
+   -------------------------------------------------------------------------- */
+.aura-surface.aura-night {
+  background-color: var(--aura-night);
+  background-image:
+    radial-gradient(ellipse 70% 34% at 50% 0%, rgba(254, 39, 107, 0.24) 0%, transparent 72%),
+    radial-gradient(ellipse 70% 34% at 50% 100%, rgba(253, 39, 67, 0.20) 0%, transparent 72%),
+    radial-gradient(ellipse 44% 48% at 4% 20%, rgba(232, 129, 28, 0.20) 0%, transparent 70%),
+    radial-gradient(ellipse 44% 48% at 96% 80%, rgba(231, 165, 27, 0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 58% 58% at 50% 50%, rgba(18, 156, 159, 0.18) 0%, transparent 75%);
+}
+
+.aura-surface.aura-night::before {
+  width: clamp(320px, 50vw, 680px);
+  height: clamp(320px, 50vw, 680px);
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(1, 222, 240, 0.24) 0%,
+    rgba(35, 190, 52, 0.18) 38%,
+    rgba(2, 112, 253, 0.24) 70%,
+    rgba(106, 56, 245, 0.12) 88%,
+    transparent 100%
+  );
+  filter: blur(64px);
+}
+
+.aura-surface.aura-night::after {
+  opacity: 0.055;
+}
+
+/* Variante nocturna esmeralda (para Radio y Presagio) */
+.aura-surface.aura-night-emerald {
+  background-color: #061c1d;
+  background-image:
+    radial-gradient(ellipse 70% 32% at 50% 0%, rgba(253, 39, 67, 0.22) 0%, transparent 72%),
+    radial-gradient(ellipse 70% 32% at 50% 100%, rgba(254, 39, 107, 0.18) 0%, transparent 72%),
+    radial-gradient(ellipse 46% 44% at 6% 18%, rgba(231, 165, 27, 0.20) 0%, transparent 70%),
+    radial-gradient(ellipse 46% 44% at 94% 82%, rgba(232, 129, 28, 0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 62% 58% at 50% 50%, rgba(18, 156, 159, 0.22) 0%, transparent 76%);
+}
+
+.aura-surface.aura-night-emerald::before {
+  width: clamp(320px, 50vw, 700px);
+  height: clamp(320px, 50vw, 700px);
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(37, 192, 36, 0.24) 0%,
+    rgba(18, 156, 159, 0.20) 42%,
+    rgba(6, 69, 245, 0.22) 72%,
+    rgba(106, 56, 245, 0.10) 90%,
+    transparent 100%
+  );
+  filter: blur(68px);
+}
+
+.aura-surface.aura-night-emerald::after {
+  opacity: 0.055;
+}
+
+/* ==========================================================================
+   Encabezados internos (.page-header y .page-title-section)
+   ========================================================================== */
+
+.page-header::before {
+  background: linear-gradient(
+    135deg,
+    rgba(7, 26, 43, 0.58) 0%,
+    rgba(2, 112, 253, 0.26) 45%,
+    rgba(254, 39, 107, 0.28) 100%
+  );
+  opacity: 1;
+}
+
+.page-title-section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--aura-cream) !important;
+  background-image:
+    radial-gradient(ellipse 65% 55% at 50% 0%, rgba(254, 39, 107, 0.15) 0%, transparent 75%),
+    radial-gradient(ellipse 44% 70% at 6% 50%, rgba(231, 165, 27, 0.18) 0%, transparent 72%),
+    radial-gradient(ellipse 44% 70% at 94% 50%, rgba(232, 129, 28, 0.18) 0%, transparent 72%),
+    radial-gradient(ellipse 52% 85% at 50% 50%, rgba(1, 222, 240, 0.18) 0%, rgba(2, 112, 253, 0.10) 55%, transparent 82%) !important;
+  border-bottom: none;
+}
+
+.page-title-section::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--aura-spectrum);
+  opacity: 0.78;
+  pointer-events: none;
+}
+
+.page-title-section .container {
+  position: relative;
+  z-index: 2;
+}
+
+.page-title-section .page-title {
+  color: var(--aura-ink) !important;
+  text-shadow: 0 2px 18px rgba(255, 255, 255, 0.65);
+}
+
+/* ==========================================================================
+   Navegación y Botones Globales
+   ========================================================================== */
+
+.topbar-one__social.home-four a {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.25s ease;
+}
+
+.topbar-one__social.home-four a:hover {
+  opacity: 1;
+  background: linear-gradient(135deg, var(--aura-cobalt) 0%, var(--aura-cyan) 100%);
+  border-color: transparent;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Resalte de menú superior y sticky armonizado con la paleta Aura */
+.main-nav__main-navigation.four .main-nav__navigation-box > li > a {
+  color: #ffffff;
+  text-shadow: 0 1px 6px rgba(7, 26, 43, 0.45);
+}
+
+.main-nav__main-navigation .main-nav__navigation-box > li > a:before {
+  background: linear-gradient(135deg, rgba(2, 112, 253, 0.92) 0%, rgba(1, 222, 240, 0.88) 100%);
+  border-radius: 999px;
+  box-shadow: 0 4px 16px rgba(1, 222, 240, 0.35);
+}
+
+.main-nav__main-navigation.four .main-nav__navigation-box > li:hover > a,
+.main-nav__main-navigation.four .main-nav__navigation-box > li.current > a,
+.main-nav__main-navigation.four .main-nav__navigation-box > li.current-menu-item > a {
+  color: #ffffff !important;
+  text-shadow: 0 1px 4px rgba(7, 26, 43, 0.35);
+}
+
+.stricked-menu {
+  background: rgba(251, 250, 247, 0.94) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 6px 24px rgba(14, 56, 88, 0.10);
+}
+
+.stricked-menu .main-nav__main-navigation.four .main-nav__navigation-box > li > a {
+  color: var(--aura-ink) !important;
+  text-shadow: none;
+}
+
+.stricked-menu .main-nav__main-navigation.four .main-nav__navigation-box > li > a:before {
+  background: linear-gradient(135deg, var(--aura-ink) 0%, var(--aura-cobalt) 55%, var(--aura-teal) 100%);
+  box-shadow: 0 4px 14px rgba(2, 112, 253, 0.28);
+}
+
+.stricked-menu .main-nav__main-navigation.four .main-nav__navigation-box > li:hover > a,
+.stricked-menu .main-nav__main-navigation.four .main-nav__navigation-box > li.current > a,
+.stricked-menu .main-nav__main-navigation.four .main-nav__navigation-box > li.current-menu-item > a {
+  color: #ffffff !important;
+  text-shadow: none;
+}
+
+/* Submenús desplegables */
+.main-nav__main-navigation .main-nav__navigation-box > li ul {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(14, 56, 88, 0.08);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(14, 56, 88, 0.16);
+}
+
+.main-nav__main-navigation .main-nav__navigation-box > li ul > li > a {
+  color: var(--aura-ink);
+  word-break: normal;
+}
+
+.main-nav__main-navigation .main-nav__navigation-box > li ul > li:hover > a {
+  background: linear-gradient(135deg, var(--aura-cobalt) 0%, var(--aura-teal) 100%);
+  color: #ffffff !important;
+}
+
+.thm-btn {
+  background: linear-gradient(135deg, var(--aura-amber) 0%, #f0b835 100%);
+  color: var(--aura-ink);
+  border-radius: 6px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.thm-btn:hover {
+  background: linear-gradient(135deg, var(--aura-ink) 0%, var(--thm-secondary) 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(14, 56, 88, 0.22);
+}
+
+.scroll-to-top {
+  background: linear-gradient(135deg, var(--aura-cobalt) 0%, var(--aura-cyan) 100%);
+  color: #ffffff !important;
+  box-shadow: 0 6px 18px rgba(2, 112, 253, 0.32);
+}
+
+.scroll-to-top:hover {
+  background: linear-gradient(135deg, var(--aura-coral) 0%, var(--aura-amber) 100%);
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   Portada — Armonización sección por sección
+   ========================================================================== */
+
+/* Bienvenida (WelcomeTwo) */
+.welcome_two {
+  padding: 110px 0 115px;
+}
+
+.welcome_two_text p {
+  color: var(--aura-body);
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.welcome_two_image_left img,
+.welcome_two_image_right img {
+  border-radius: 12px;
+  box-shadow: 0 18px 42px rgba(14, 56, 88, 0.14);
+}
+
+/* Bandas ceremoniales (EcoFriendly & EcoFriendlyTwo) */
+.eco_friendly.aura-surface {
+  background-attachment: scroll;
+  padding: 125px 0 125px;
+}
+
+.eco_friendly.aura-surface .eco_friendly_icon_box {
+  background: rgba(255, 255, 255, 0.20);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 10px 30px rgba(7, 26, 43, 0.22);
+}
+
+.eco_friendly.aura-surface .eco_friendly_icon_box:before {
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.eco_friendly.aura-surface .eco_friendly_icon_box:hover {
+  background: rgba(7, 26, 43, 0.65);
+}
+
+.eco_friendly.aura-surface .eco_friendly_icon_box img {
+  filter: invert(1);
+}
+
+.eco_friendly.aura-surface .eco_friendly_title h2 {
+  text-shadow: 0 3px 22px rgba(7, 26, 43, 0.42);
+}
+
+/* Nuestros encuentros (ServiceFour) */
+.service_four {
+  padding: 110px 0 100px;
+  border-bottom: none;
+}
+
+.service_four_top:before {
+  display: none;
+}
+
+.service_four .row > [class*="col-"] {
+  display: flex;
+  margin-bottom: 48px;
+}
+
+.service_four_single {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 44px 28px 0;
+  background: rgba(255, 255, 255, 0.80);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 12px 32px rgba(14, 56, 88, 0.08);
+  border-radius: 14px;
+}
+
+.service_four .secondary-services .service_four_single {
+  padding: 40px 20px 0;
+}
+
+.service_four_deatils {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  padding-bottom: 34px;
+}
+
+.service_four_deatils h3 {
+  width: 100%;
+  font-size: clamp(22px, 2vw, 28px);
+  line-height: 1.28;
+  padding-top: 26px;
+  padding-bottom: 12px;
+  text-align: center;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.service_four .secondary-services .service_four_deatils h3 {
+  font-size: clamp(19px, 1.5vw, 23px);
+  min-height: 3.1em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.service_four_deatils .service_four_title {
+  display: inline-block;
+  text-align: center;
+}
+
+.service_four_deatils p {
+  margin: 0;
+  line-height: 1.65;
+  text-align: center;
+}
+
+.service_four_single:hover {
+  transform: translateY(-4px);
+  border-color: rgba(2, 178, 238, 0.45);
+  box-shadow: 0 18px 38px rgba(14, 56, 88, 0.14);
+}
+
+.service_four_icon {
+  flex-shrink: 0;
+  background: linear-gradient(135deg, rgba(14, 56, 88, 0.90) 0%, rgba(11, 74, 84, 0.92) 100%);
+  box-shadow: 0 8px 20px rgba(14, 56, 88, 0.18);
+}
+
+.service_four_single:hover .service_four_icon {
+  background: linear-gradient(135deg, var(--aura-cobalt) 0%, var(--aura-cyan) 100%);
+}
+
+.service_four_read_more {
+  margin-top: auto;
+  margin-bottom: -25px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, var(--aura-amber) 0%, #f0b835 100%);
+  box-shadow: 0 6px 16px rgba(231, 165, 27, 0.35);
+}
+
+.service_four_read_more:hover {
+  background: linear-gradient(135deg, var(--aura-coral) 0%, var(--aura-orange) 100%);
+}
+
+.service_four_read_more:hover a {
+  color: #ffffff;
+}
+
+/* Carrusel de medicinas (BrandFour) */
+.brand-one.brand-four {
+  border-bottom: none;
+  padding: 90px 0 95px;
+}
+
+.brand-one.brand-four .block-title h3 {
+  color: #ffffff;
+  text-shadow: 0 3px 20px rgba(7, 26, 43, 0.38);
+}
+
+.brand-one.brand-four .medicine-name {
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(7, 26, 43, 0.45);
+}
+
+/* Radio / Sesiones / Rezo (WelcomeOne) */
+.welcome_one.aura-surface {
+  padding: 95px 0 115px !important;
+}
+
+.welcome_one.aura-surface .welcome_text p {
+  color: var(--aura-body);
+}
+
+.welcome_one.aura-surface .welcome_video_box {
+  border-radius: 12px;
+  box-shadow: 0 16px 38px rgba(14, 56, 88, 0.18);
+}
+
+/* Bitácora en portada (BlogFour) */
+.blog_four {
+  padding: 115px 0 115px;
+}
+
+.blog_four_single {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(14, 56, 88, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.blog_four_single:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 38px rgba(14, 56, 88, 0.14);
+}
+
+.blog_four_single .blog-four_content {
+  padding: 0 24px 28px;
+}
+
+.blog_four_single .blog_four_image {
+  border-radius: 0;
+}
+
+/* Footer y barra inferior */
+.site-footer.aura-surface {
+  background-color: var(--aura-night);
+}
+
+.site-footer.aura-surface .site-footer_farm_image {
+  opacity: 0.08;
+  z-index: 1;
+}
+
+.site-footer.aura-surface .site-footer_farm_image::after {
+  background: linear-gradient(to left, rgba(7, 26, 43, 0.12) 0%, rgba(7, 26, 43, 0.82) 100%);
+}
+
+.site-footer .footer-widget__title:before {
+  background: var(--aura-spectrum);
+  width: 36px;
+}
+
+.site-footer__social a {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.site-footer__social a:hover {
+  background: linear-gradient(135deg, var(--aura-cyan) 0%, var(--aura-cobalt) 100%);
+  border-color: transparent;
+}
+
+.site-footer_bottom {
+  background: var(--aura-night-deep);
+  border-top: 2px solid transparent;
+  border-image: var(--aura-spectrum) 1;
+}
+
+.site-footer_bottom_copyright p,
+.site-footer_bottom_copyright a,
+.site-footer_bottom_menu ul li a {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.site-footer_bottom_copyright a:hover,
+.site-footer_bottom_menu ul li a:hover {
+  color: var(--aura-cyan);
+}
+
+/* ==========================================================================
+   Páginas Internas — Tarjetas glass y armonía sobre superficies aura
+   ========================================================================== */
+
+/* Sobre nosotros (ProductOne / Reverse / Third) */
+.product-one.aura-surface {
+  padding: 95px 0 105px;
+}
+
+.product-one.aura-surface .product_img img {
+  border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(14, 56, 88, 0.15);
+}
+
+.product-one.aura-surface .growing_product {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  padding: 56px 52px;
+  margin-top: 64px;
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(14, 56, 88, 0.10);
+}
+
+.product-one.aura-surface .growing_product:before,
+.product-one.aura-surface .growing_product:after {
+  display: none;
+}
+
+.product-one.aura-surface .growing_product_text p {
+  color: var(--aura-body);
+  margin-bottom: 14px;
+}
+
+/* Encuentros y Más Medicinas (ServiceDetail / ServiceDetailMedicines) */
+.service_detail.aura-surface {
+  padding: 95px 0 110px;
+}
+
+.service_detail.aura-surface .service_all_list {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(14, 56, 88, 0.08);
+}
+
+.service_detail.aura-surface .service_all_list li a {
+  background: transparent;
+  border-bottom: 1px solid rgba(14, 56, 88, 0.08);
+}
+
+.service_detail.aura-surface .service_all_list li.active a,
+.service_detail.aura-surface .service_all_list li a:hover {
+  background: linear-gradient(90deg, rgba(2, 178, 238, 0.12) 0%, rgba(35, 190, 52, 0.08) 100%);
+  color: var(--thm-primary);
+}
+
+.service_detail.aura-surface .service_details_right {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 14px;
+  padding: 40px 42px;
+  box-shadow: 0 14px 36px rgba(14, 56, 88, 0.08);
+}
+
+/* Galería */
+.gallery_two.aura-surface {
+  padding: 90px 0 110px;
+}
+
+/* Bitácora (listados y detalle de artículo) */
+.blog-one.news.aura-surface {
+  padding: 90px 0 100px;
+}
+
+.blog-one.news.aura-surface .blog-one__content {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(14, 56, 88, 0.08);
+}
+
+.news_detail.aura-surface {
+  padding: 90px 0 110px;
+}
+
+.news_detail.aura-surface .news_detail_left,
+.news_detail.aura-surface .sidebar__single {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 14px;
+  padding: 32px;
+  box-shadow: 0 12px 32px rgba(14, 56, 88, 0.08);
+}
+
+/* Botica Mágica (Products, ProductDetail, Cart, Checkout) */
+.product.aura-surface,
+.product_detail.aura-surface,
+.cart.aura-surface,
+.checkout.aura-surface {
+  padding: 95px 0 110px;
+}
+
+/* Sidebar de Botica: buscador, categorías y destacados en estilo Aura */
+.product.aura-surface .sidebar-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.product.aura-surface .single-sidebar {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 14px;
+  padding: 24px 22px;
+  box-shadow: 0 12px 32px rgba(14, 56, 88, 0.08);
+  overflow: visible;
+}
+
+.product.aura-surface .single-sidebar--search {
+  padding: 16px;
+}
+
+.product.aura-surface .single-sidebar .title h3 {
+  font-size: 20px;
+  color: var(--aura-ink);
+  letter-spacing: 0.04em;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(14, 56, 88, 0.10);
+  position: relative;
+}
+
+.product.aura-surface .single-sidebar .title h3::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 44px;
+  height: 2px;
+  background: var(--aura-spectrum);
+}
+
+/* Buscador */
+.product.aura-surface .sidebar-search-box .search-form input[type="text"] {
+  height: 50px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--aura-ink);
+  border: 1px solid rgba(14, 56, 88, 0.14);
+  padding: 0 54px 0 16px;
+  font-size: 15px;
+}
+
+.product.aura-surface .sidebar-search-box .search-form input[type="text"]::placeholder {
+  color: rgba(14, 56, 88, 0.52);
+}
+
+.product.aura-surface .sidebar-search-box .search-form input[type="text"]:focus {
+  border-color: var(--aura-sky);
+  box-shadow: 0 0 0 3px rgba(2, 178, 238, 0.16);
+}
+
+.product.aura-surface .sidebar-search-box .search-form button {
+  top: 5px;
+  right: 5px;
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--aura-cobalt) 0%, var(--aura-cyan) 100%);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.product.aura-surface .sidebar-search-box .search-form button:hover {
+  background: linear-gradient(135deg, var(--aura-ink) 0%, var(--aura-teal) 100%);
+}
+
+.product.aura-surface .sidebar-search-box .search-form button i {
+  font-size: 16px;
+}
+
+/* Categorías (sin doble borde interior) */
+.product.aura-surface .single-sidebar .categories-box {
+  border: none;
+  border-radius: 0;
+  padding: 0;
+}
+
+.product.aura-surface .single-sidebar .categories {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.product.aura-surface .single-sidebar .categories li {
+  line-height: 1.4;
+}
+
+.product.aura-surface .single-sidebar .categories li a {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: var(--aura-ink);
+  font-size: 15px;
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+.product.aura-surface .single-sidebar .categories li:hover a {
+  background: linear-gradient(90deg, rgba(2, 178, 238, 0.14) 0%, rgba(35, 190, 52, 0.10) 100%);
+  color: var(--aura-ink);
+  transform: translateX(3px);
+}
+
+.product.aura-surface .single-sidebar .categories li.active a,
+.product.aura-surface .single-sidebar .categories li.active:hover a {
+  background: linear-gradient(135deg, var(--aura-ink) 0%, var(--aura-cobalt) 55%, var(--aura-teal) 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(2, 112, 253, 0.24);
+  transform: none;
+}
+
+/* Productos destacados del sidebar */
+.product.aura-surface .single-sidebar .top_sellers {
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin-top: 0;
+}
+
+.product.aura-surface .single-sidebar .top_sellers .title {
+  padding-left: 0;
+  margin-bottom: 0;
+}
+
+.product.aura-surface .single-sidebar .top-products li {
+  padding: 0 0 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(14, 56, 88, 0.08);
+}
+
+.product.aura-surface .single-sidebar .top-products li:last-child {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: none;
+}
+
+.product.aura-surface .single-sidebar .top-products li .img-box {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.product.aura-surface .single-sidebar .top-products li .img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product.aura-surface .single-sidebar .top-products li .img-box .overlay-content {
+  background: linear-gradient(135deg, rgba(2, 112, 253, 0.72) 0%, rgba(1, 222, 240, 0.72) 100%);
+}
+
+.product.aura-surface .single-sidebar .top-products li .product_item {
+  padding-left: 78px;
+}
+
+.product.aura-surface .single-sidebar .top-products li .title-box {
+  padding-top: 2px;
+  padding-left: 0;
+  min-height: 64px;
+}
+
+.product.aura-surface .single-sidebar .top-products li .title-box h4 {
+  font-size: 15px;
+  line-height: 1.35;
+  margin-bottom: 4px;
+  text-transform: none;
+}
+
+.product.aura-surface .single-sidebar .top-products li .title-box h4 a:hover {
+  color: var(--aura-cobalt);
+}
+
+/* Barra superior de conteo y ordenamiento */
+.product.aura-surface .showing-result-shorting {
+  background: rgba(255, 255, 255, 0.80);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 14px;
+  padding: 14px 22px;
+  margin-bottom: 28px;
+  box-shadow: 0 10px 26px rgba(14, 56, 88, 0.06);
+  gap: 14px;
+}
+
+.product.aura-surface .showing-result-shorting .showing p {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--aura-ink);
+}
+
+.product.aura-surface .showing-result-shorting .bootstrap-select:not([class*="col-"]):not([class*="form-control"]):not(.input-group-btn) {
+  width: auto !important;
+  height: auto;
+}
+
+.product.aura-surface .showing-result-shorting select.selectpicker {
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(14, 56, 88, 0.16);
+  background-color: rgba(255, 255, 255, 0.94);
+  color: var(--aura-ink);
+  font-size: 14px;
+  font-weight: 500;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product.aura-surface .showing-result-shorting select.selectpicker:focus {
+  border-color: var(--aura-sky);
+  box-shadow: 0 0 0 3px rgba(2, 178, 238, 0.16);
+}
+
+/* Grilla de productos — tarjetas glass uniformes igual que la portada */
+.product.aura-surface .all_products .row > [class*="col-"] {
+  display: flex;
+  margin-bottom: 28px;
+}
+
+.product.aura-surface .all_products_single {
+  width: 100%;
+  height: 100%;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 14px;
+  padding: 16px 18px 24px;
+  box-shadow: 0 12px 32px rgba(14, 56, 88, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.product.aura-surface .all_products_single:hover {
+  transform: translateY(-4px);
+  border-color: rgba(2, 178, 238, 0.45);
+  box-shadow: 0 18px 38px rgba(14, 56, 88, 0.14);
+}
+
+.product.aura-surface .all_product_item_image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.product.aura-surface .all_product_item_image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: transform 0.45s ease;
+}
+
+.product.aura-surface .all_products_single:hover .all_product_item_image img {
+  transform: scale(1.05);
+}
+
+.product.aura-surface .all_product_hover:before {
+  background: linear-gradient(
+    135deg,
+    rgba(2, 112, 253, 0.68) 0%,
+    rgba(1, 222, 240, 0.64) 55%,
+    rgba(35, 190, 52, 0.60) 100%
+  );
+}
+
+.product.aura-surface .all_product_icon span {
+  width: 56px;
+  height: 56px;
+  line-height: 56px;
+  font-size: 20px;
+  background: #ffffff;
+  color: var(--aura-ink);
+  box-shadow: 0 8px 20px rgba(7, 26, 43, 0.22);
+}
+
+.product.aura-surface .all_product_icon span:hover {
+  background: linear-gradient(135deg, var(--aura-amber) 0%, var(--aura-coral) 100%);
+  color: #ffffff;
+}
+
+.product.aura-surface .all_product_body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 18px;
+}
+
+.product.aura-surface .all_products_single h4 {
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.35;
+  margin: 0 0 10px;
+  min-height: 2.7em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--aura-ink);
+}
+
+.product.aura-surface .all_products_single:hover h4 {
+  color: var(--aura-cobalt);
+}
+
+.product.aura-surface .all_products_single p.product-price {
+  margin-top: auto;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--thm-primary);
+}
+
+.product.aura-surface .shop-empty-state {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 14px;
+  padding: 48px 24px;
+  box-shadow: 0 12px 32px rgba(14, 56, 88, 0.08);
+}
+
+.product.aura-surface .shop-empty-state p {
+  color: var(--aura-ink);
+  margin-bottom: 20px;
+}
+
+@media (max-width: 991px) {
+  .product.aura-surface .sidebar-wrapper {
+    margin-bottom: 32px;
+  }
+}
+
+.product_detail.aura-surface .product_detail_content,
+.product_detail.aura-surface .product-tab-box,
+.cart.aura-surface .cart_table_box,
+.cart.aura-surface .customer-info,
+.cart.aura-surface .total_box,
+.checkout.aura-surface .billing_details,
+.checkout.aura-surface .your_order {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 12px 32px rgba(14, 56, 88, 0.08);
+}
+
+/* Detalle de proyecto heredado */
+.project_detail.aura-surface {
+  padding: 95px 0 110px;
+}
+
+/* ==========================================================================
+   Responsive — escalado limpio del rombo y paddings en móvil
+   ========================================================================== */
+
+@media (max-width: 991px) {
+  .service_detail.aura-surface .service_details_right,
+  .news_detail.aura-surface .news_detail_left,
+  .news_detail.aura-surface .sidebar__single {
+    padding: 24px 20px;
+  }
+
+  .product-one.aura-surface {
+    padding: 60px 0 70px;
+  }
+
+  .product-one.aura-surface .growing_product {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .aura-surface::before {
+    width: clamp(240px, 78vw, 380px);
+    height: clamp(240px, 78vw, 380px);
+  }
+
+  .eco_friendly.aura-surface {
+    padding: 90px 0 90px;
+  }
+
+  .service_four {
+    padding: 80px 0 95px;
+  }
+
+  .brand-one.brand-four {
+    padding: 70px 0 75px;
+  }
+}

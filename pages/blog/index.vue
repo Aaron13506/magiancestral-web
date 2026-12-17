@@ -12,7 +12,7 @@
     </section>
 
     <!-- Categorías -->
-    <section class="categories-section">
+    <section class="categories-section aura-surface aura-soft-cyan">
       <div class="container">
         <div class="row justify-content-center">
           <div class="col-xl-5 col-lg-5 col-md-6 mb-4">
@@ -98,7 +98,6 @@ useHead({
 
 .categories-section {
   padding: 80px 0;
-  background: #fff;
 }
 
 .category-card {
@@ -107,18 +106,21 @@ useHead({
   align-items: center;
   text-align: center;
   padding: 50px 35px;
-  border: 2px solid #e8e5d8;
-  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 14px;
   text-decoration: none;
   color: inherit;
   height: 100%;
   transition: all 0.3s ease;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px rgba(14, 56, 88, 0.08);
 }
 
 .category-card:hover {
-  border-color: #b3a85a;
-  box-shadow: 0 15px 40px rgba(179, 168, 90, 0.15);
+  border-color: rgba(2, 178, 238, 0.55);
+  box-shadow: 0 18px 40px rgba(14, 56, 88, 0.14);
   transform: translateY(-5px);
   color: inherit;
   text-decoration: none;
@@ -127,13 +129,14 @@ useHead({
 .category-card__icon {
   width: 90px;
   height: 90px;
-  background: linear-gradient(135deg, #b3a85a, #d4c76b);
+  background: linear-gradient(135deg, var(--aura-cobalt, #0270fd) 0%, var(--aura-cyan, #01def0) 100%);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 28px;
   flex-shrink: 0;
+  box-shadow: 0 10px 24px rgba(2, 112, 253, 0.25);
 }
 
 .category-card__icon i {
@@ -159,7 +162,7 @@ useHead({
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #b3a85a;
+  color: var(--thm-primary, #149b46);
   font-weight: 600;
   font-size: 0.95rem;
   transition: gap 0.3s ease;

@@ -16,7 +16,7 @@
     </section>
 
     <!-- Listado de Artículos -->
-    <section class="blog-one news">
+    <section class="blog-one news aura-surface aura-soft-emerald">
       <div class="container">
         <div class="row">
           <div v-for="article in articles" :key="article.slug" class="col-xl-4 col-lg-4">
@@ -104,7 +104,7 @@ useHead({
 }
 
 .breadcrumb-nav a {
-  color: #b3a85a;
+  color: var(--thm-primary, #149b46);
   text-decoration: none;
 }
 

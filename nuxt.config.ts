@@ -39,6 +39,8 @@ export default defineNuxtConfig({
     '~/public/assets/css/style.css',
     '~/public/assets/css/responsive.css',
     '~/assets/css/global-overrides.css',
+    // Paleta y patrón Aura (Colores/) para el sitio público.
+    '~/assets/css/aura-theme.css',
     // Sistema de diseño del panel. Va al final para poder neutralizar los
     // estilos del tema público dentro de `.admin-shell` / `.admin-auth`.
     '~/assets/css/admin.css'

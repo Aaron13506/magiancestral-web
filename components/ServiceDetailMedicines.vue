@@ -1,5 +1,5 @@
 <template>
-  <section class="service_detail">
+  <section class="service_detail aura-surface aura-soft-emerald">
     <div class="container">
       <!-- Tabs horizontales para móvil -->
       <div class="mobile-tabs-container">
@@ -191,10 +191,10 @@
 }
 
 .mobile-tab.active {
-  background: linear-gradient(135deg, #b3a85a 0%, #7da052 100%);
+  background: linear-gradient(135deg, var(--thm-primary, #149b46) 0%, var(--aura-teal, #129c9f) 100%);
   color: white;
-  border-color: #7da052;
-  box-shadow: 0 4px 12px rgba(179, 168, 90, 0.3);
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(20, 155, 70, 0.28);
 }
 
 /* Flechas de scroll */
@@ -229,8 +229,8 @@
 
 .scroll-arrow i {
   font-size: 1.2rem;
-  color: #b3a85a;
-  opacity: 0.7;
+  color: var(--thm-base, #e7a51b);
+  opacity: 0.85;
   animation: pulse 2s ease-in-out infinite;
 }
 
@@ -467,8 +467,8 @@
 
 .scroll-arrow i {
   font-size: 1.2rem;
-  color: #b3a85a;
-  opacity: 0.7;
+  color: var(--thm-base, #e7a51b);
+  opacity: 0.85;
   animation: pulse 2s ease-in-out infinite;
 }
 

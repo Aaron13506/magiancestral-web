@@ -1,5 +1,5 @@
 <template>
-  <div class="brand-one brand-four">
+  <div class="brand-one brand-four aura-surface aura-vibrant-emerald">
     <div class="container">
       <div class="row">
         <div class="col-xl-12">
@@ -86,8 +86,11 @@ import 'swiper/css/autoplay'
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding:0 20px 0 0;
-  filter: invert(1);
+  padding: 0 20px 0 0;
+}
+
+.single_brand_item img {
+  filter: drop-shadow(0 4px 14px rgba(7, 26, 43, 0.35));
 }
 
 .medicine-name {

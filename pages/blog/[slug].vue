@@ -3,7 +3,7 @@
     <Nav />
     <PageHeader />
 
-    <section class="news_detail" v-if="article">
+    <section class="news_detail aura-surface aura-soft-cyan" v-if="article">
       <div class="container">
         <div class="row">
           <div class="col-xl-8 col-lg-7">
@@ -192,7 +192,7 @@ useHead({
 }
 
 .news_detail_content :deep(.prose a) {
-  color: #b3a85a;
+  color: var(--thm-primary, #149b46);
   text-decoration: none;
 }
 
@@ -201,11 +201,11 @@ useHead({
 }
 
 .news_detail_content :deep(.prose blockquote) {
-  border-left: 4px solid #b3a85a;
+  border-left: 4px solid var(--thm-base, #e7a51b);
   padding-left: 1rem;
   margin: 1.5rem 0;
   font-style: italic;
-  color: #666;
+  color: #556775;
 }
 
 .news_detail_content :deep(.prose code) {

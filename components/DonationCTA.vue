@@ -1,5 +1,5 @@
 <template>
-  <section class="donation-cta" style="background-image: url(/assets/images/backgrounds/ocaso.jpg);">
+  <section class="donation-cta aura-surface aura-night">
     <div class="donation-cta__overlay"></div>
     <div class="container">
       <div class="row justify-content-center">
@@ -143,9 +143,6 @@ const copyToClipboard = async (text, id) => {
 .donation-cta {
   position: relative;
   padding: 100px 0;
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
   overflow: hidden;
 }
 
@@ -155,7 +152,7 @@ const copyToClipboard = async (text, id) => {
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(135deg, rgba(14, 56, 88, 0.92) 0%, rgba(17, 71, 54, 0.88) 100%);
+  background: radial-gradient(ellipse 80% 75% at 50% 50%, rgba(7, 26, 43, 0.28) 0%, rgba(5, 19, 34, 0.62) 100%);
   z-index: 1;
 }
 
@@ -172,12 +169,13 @@ const copyToClipboard = async (text, id) => {
   width: 80px;
   height: 80px;
   margin: 0 auto 25px;
-  background: rgba(179, 168, 90, 0.15);
+  background: rgba(231, 165, 27, 0.16);
   border: 2px solid var(--thm-base);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 0 28px rgba(1, 222, 240, 0.22);
 }
 
 .donation-cta__icon i {
@@ -219,8 +217,9 @@ const copyToClipboard = async (text, id) => {
 }
 
 .donation-cta__method:hover {
-  border-color: var(--thm-base);
+  border-color: var(--aura-cyan, #01def0);
   background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 28px rgba(1, 222, 240, 0.15);
 }
 
 .donation-cta__method-header {

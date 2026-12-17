@@ -1,5 +1,5 @@
 <template>
-  <section class="eco_friendly" style="background-image: url(/assets/images/backgrounds/ocaso.jpg)">
+  <section class="eco_friendly aura-surface aura-vibrant-emerald">
     <div class="container">
       <div class="row">
         <div class="col-xl-12">

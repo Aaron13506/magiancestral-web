@@ -1,6 +1,5 @@
 <template>
-  <section class="welcome_two">
-    <div class="welcome_two_bg" style="background-image: url(/assets/images/resources/welcome_2_bg.png)"></div>
+  <section class="welcome_two aura-surface aura-soft-cyan">
     <div class="container">
       <div class="block-title text-center">
         <p>Bienvenido a Magia Ancestral</p>

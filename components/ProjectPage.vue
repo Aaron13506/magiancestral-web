@@ -1,5 +1,5 @@
 <template>
-  <section class="taumaturgia-section">
+  <section class="taumaturgia-section aura-surface aura-night-emerald">
     <div class="container">
       <!-- Título principal -->
       <div class="row">
@@ -357,7 +357,6 @@ function goToServiceDetail(type) {
 <style scoped>
 .taumaturgia-section {
   padding: 80px 0;
-  background: linear-gradient(135deg, #0a2e1f 0%, #114736 50%, #0a2e1f 100%);
   min-height: 100vh;
 }
 
@@ -373,12 +372,13 @@ function goToServiceDetail(type) {
 
 /* PRESAGIO Section */
 .presagio-section {
-  background: rgba(10, 46, 31, 0.6);
+  background: rgba(7, 26, 43, 0.56);
   padding: 50px 40px;
   border-radius: 20px;
-  border: 1px solid rgba(179, 168, 90, 0.2);
+  border: 1px solid rgba(231, 165, 27, 0.24);
   margin-bottom: 60px;
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .presagio-title h2 {
@@ -398,8 +398,8 @@ function goToServiceDetail(type) {
 
 /* Calendar Container */
 .calendar-container {
-  background: rgba(17, 71, 54, 0.5);
-  border: 1px solid rgba(179, 168, 90, 0.3);
+  background: rgba(8, 35, 52, 0.54);
+  border: 1px solid rgba(1, 222, 240, 0.22);
   border-radius: 16px;
   padding: 25px;
   height: 100%;

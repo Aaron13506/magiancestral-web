@@ -1,5 +1,5 @@
 <template>
-  <section class="gallery_two">
+  <section class="gallery_two aura-surface aura-soft-emerald">
     <div class="container">
       <div class="row gallery-grid">
         <div v-for="(src, index) in galleryImages" :key="`${src}-${index}`" class="col-lg-4 col-md-6 col-sm-6 mb-4 gallery-item">
@@ -85,7 +85,7 @@ onMounted(() => {
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(76, 175, 80, 0.8);
+  background: linear-gradient(135deg, rgba(2, 112, 253, 0.72) 0%, rgba(1, 222, 240, 0.72) 55%, rgba(35, 190, 52, 0.72) 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -111,15 +111,15 @@ onMounted(() => {
   height: 50px;
   background: white;
   border-radius: 50%;
-  color: #4caf50;
+  color: var(--aura-ink, #0e3858);
   font-size: 20px;
   transition: all 0.3s ease;
   flex-shrink: 0;
 }
 
 .gallery_two_single:hover .gallery_two_icon span {
-  background: #4caf50;
-  color: white;
+  background: var(--aura-amber, #e7a51b);
+  color: var(--aura-ink, #0e3858);
   transform: scale(1.1);
 }
 

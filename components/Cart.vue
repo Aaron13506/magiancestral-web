@@ -1,5 +1,5 @@
 <template>
-  <section class="cart">
+  <section class="cart aura-surface aura-soft-emerald">
     <div class="container">
       <!-- Carrito vacío -->
       <div v-if="cartStore.cartIsEmpty" class="empty-cart text-center">

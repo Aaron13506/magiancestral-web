@@ -1,26 +1,28 @@
 <template>
-  <section class="esencia-separator" style="background-image: url(/assets/images/backgrounds/ocaso.jpg)">
+  <section :class="['esencia-separator', 'aura-surface', variant === 'emerald' ? 'aura-vibrant-emerald' : 'aura-vibrant-cyan']">
   </section>
 </template>
 
 <script>
 export default {
-  name: "EsenciaSeparator"
+  name: "EsenciaSeparator",
+  props: {
+    variant: {
+      type: String,
+      default: 'cyan'
+    }
+  }
 }
 </script>
 
 <style scoped>
 .esencia-separator {
-  background-attachment: fixed;
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: center center;
-  height: 200px;
+  height: 180px;
 }
 
 @media (max-width: 768px) {
   .esencia-separator {
-    height: 150px;
+    height: 130px;
   }
 }
 </style>

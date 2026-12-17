@@ -94,10 +94,10 @@
               <li :class="{ current: $route.path === '/gallery' }">
                 <nuxt-link to="/gallery">Galería</nuxt-link>
               </li>
-              <li :class="{ current: $route.path === '/blog' || $route.path.startsWith('/blog_detail') }">
+              <li :class="{ current: $route.path.startsWith('/blog') }">
                 <nuxt-link to="/blog">Bitácora</nuxt-link>
               </li>
-              <li :class="{ current: $route.path === '/product' || $route.path === '/product-detail' || $route.path === '/cart' || $route.path === '/checkout' }">
+              <li :class="{ current: $route.path === '/product' || $route.path === '/product-detail' || $route.path.startsWith('/producto') || $route.path === '/cart' || $route.path === '/checkout' }">
                 <nuxt-link to="/product">Botica mágica</nuxt-link>
               </li>
             </ul>
@@ -158,10 +158,10 @@
           <li :class="{ current: $route.path === '/gallery' }">
             <nuxt-link to="/gallery">Galería</nuxt-link>
           </li>
-          <li :class="{ current: $route.path === '/blog' || $route.path.startsWith('/blog_detail') }">
+          <li :class="{ current: $route.path.startsWith('/blog') }">
             <nuxt-link to="/blog">Bitácora</nuxt-link>
           </li>
-          <li :class="{ current: $route.path === '/product' || $route.path === '/product-detail' || $route.path === '/cart' || $route.path === '/checkout' }">
+          <li :class="{ current: $route.path === '/product' || $route.path === '/product-detail' || $route.path.startsWith('/producto') || $route.path === '/cart' || $route.path === '/checkout' }">
             <nuxt-link to="/product">Botica mágica</nuxt-link>
           </li>
         </ul>
@@ -339,14 +339,14 @@ onMounted(() => {
 }
 
 .cart-icon-topbar:hover {
-  color: #0c7737;
+  color: var(--aura-cyan, #01def0);
 }
 
 .cart-badge {
   position: absolute;
   top: -8px;
   right: -8px;
-  background-color: #0c7737;
+  background: linear-gradient(135deg, var(--aura-coral, #fe276b) 0%, var(--aura-amber, #e7a51b) 100%);
   color: white;
   font-size: 11px;
   font-weight: bold;
@@ -357,6 +357,7 @@ onMounted(() => {
   align-items: center;
   justify-content: center;
   padding: 2px;
+  box-shadow: 0 2px 8px rgba(254, 39, 107, 0.4);
 }
 
 /* Mobile cart icon - hidden on desktop by default */
@@ -401,7 +402,7 @@ onMounted(() => {
   }
 
   .main-nav__main-navigation.four .main-nav__navigation-box > li > a {
-    padding: 0 clamp(4px, 0.6vw, 12px);
+    padding: 0 clamp(10px, 1.2vw, 18px);
     white-space: nowrap;
   }
 

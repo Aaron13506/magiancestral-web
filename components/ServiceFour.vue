@@ -1,5 +1,5 @@
 <template>
-  <section class="service_four">
+  <section class="service_four aura-surface aura-soft-emerald">
     <div class="container">
       <div class="service_four_top"></div>
       <div class="block-title text-center">
@@ -112,15 +112,14 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-  padding: 2px;
-  filter: invert(1);
+  padding: 14px;
 }
 
 .secondary-services {
-  margin-top: 30px;
+  margin-top: 8px;
 }
 
-.service_four_title{
+.service_four_title {
   text-align: center;
 }
 </style>

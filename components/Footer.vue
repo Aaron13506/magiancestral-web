@@ -1,6 +1,6 @@
 <template>
     <div>
-      <footer class="site-footer">
+      <footer class="site-footer aura-surface aura-night">
         <div class="site-footer_farm_image"></div>
         <div class="container">
           <div class="row no-gutters justify-content-center">

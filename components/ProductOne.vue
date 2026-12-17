@@ -1,5 +1,5 @@
 <template>
-  <section class="product-one">
+  <section class="product-one aura-surface aura-soft-cyan">
     <div class="container">
       <div class="row">
         <div class="col-xl-6 col-lg-6">

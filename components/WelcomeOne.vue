@@ -1,9 +1,10 @@
 <template>
-  <section class="welcome_one">
+  <section class="welcome_one aura-surface aura-soft-cyan">
     <div class="container">
       <Swiper
         :modules="[SwiperAutoplay, SwiperNavigation, SwiperPagination]"
         :slides-per-view="1"
+        :space-between="40"
         :autoplay="{ delay: 10000 }"
         :speed="1500"
         :loop="true"
@@ -271,7 +272,7 @@ function playVideo(index) {
   position: absolute;
   width: 60px;
   height: 60px;
-  background: var(--thm-primary);
+  background: linear-gradient(135deg, var(--aura-ink, #0e3858) 0%, var(--thm-secondary, #0b4a54) 100%);
   color: white;
   border-radius: 50%;
   display: flex;
@@ -280,15 +281,15 @@ function playVideo(index) {
   cursor: pointer;
   transition: all 0.3s ease;
   pointer-events: auto;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 4px 15px rgba(14, 56, 88, 0.25);
   font-size: 24px;
 }
 
 .welcome-button-prev:hover,
 .welcome-button-next:hover {
-  background: var(--thm-secondary);
+  background: linear-gradient(135deg, var(--aura-cobalt, #0270fd) 0%, var(--aura-cyan, #01def0) 100%);
   transform: scale(1.1);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 6px 20px rgba(2, 112, 253, 0.35);
 }
 
 .welcome-button-prev {
@@ -322,9 +323,16 @@ function playVideo(index) {
   bottom: 20px;
 }
 
-/* Ensure each slide has proper spacing */
+/* Ensure each slide has proper spacing and never bleeds into adjacent slides */
 .welcome-slider .swiper-slide {
-  padding: 20px 0;
+  padding: 20px 8px 44px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.welcome-slider .row {
+  margin-left: 0;
+  margin-right: 0;
 }
 
 /* Responsive adjustments */
